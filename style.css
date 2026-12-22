@@ -1,8 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
+
 #canvasContainer {
     width: 100%;
     text-align: center;
 }
 
 canvas {
-   display: inline;
+    display: inline;
+    width: 100%;
+}
+
+body {
+    font-family: "Raleway", serif;
+    background: #454047;
+    background: linear-gradient(90deg,rgba(69, 64, 71, 1) 0%, rgba(66, 50, 66, 1) 37%, rgba(56, 35, 56, 1) 50%, rgba(11, 12, 41, 1) 100%);
+}
+
+input[type=file], input[type=file]::file-selector-button {
+    font-family: "Raleway", serif;
+}
+
+input[type=file] {
+    color: white;
+}
+
+input[type=file]::file-selector-button {
+    border-style: hidden;
+    padding: 10%;
+    box-shadow: inset 0px 4px 12px 0px rgba(0, 0, 0, 0.20);
+    border-radius: 8px;
+    background-color: #c17ee7;
+    transition: 1s;
+}
+
+input[type=file]::file-selector-button:hover { 
+    background-color: #8550af;
 }

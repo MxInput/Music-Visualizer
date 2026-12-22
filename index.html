@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Audio Visualizer</title>
-    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <input type="file" id="file" accept="audio/*">
@@ -17,8 +17,6 @@
         const audio = document.getElementById("audio"); // you play audio through this
         const canvas = document.getElementById("canvas"); // the tag we draw our visualizer to
         const ctx = canvas.getContext("2d"); // allows us to draw to the canvas
-
-        canvas.width = screen.width
 
         file.onchange = () => { // makes the function run whenever you upload a file
             if (!file.files.length) return; // only run if a file was selected
@@ -62,16 +60,15 @@
             for (let i = 0; i < data.length; i++) { // loop through all frequencies in our data
                 const height = data[i];
 
-
                 ctx.fillRect(
-                    i * barWidth * Math.cos(angle) + 1200 - i * 20,
+                    i * barWidth * Math.cos(angle) + 1100 - i * 40,
                     200 - (canvas.height - height - 300) * Math.sin(angle),
                     barWidth - 1,
                     height
                 ); // create one bar!
 
                 ctx.fillRect(
-                    i * barWidth * Math.cos(angle) + 1200,
+                    i * barWidth * Math.cos(angle) + 1100,
                     200 + (canvas.height - height - 300) * Math.sin(angle),
                     barWidth - 1,
                     height
