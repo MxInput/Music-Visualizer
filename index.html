@@ -3,11 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <title>Audio Visualizer</title>
+    <link rel="stylesheet" href="main.css">
 </head>
 <body>
     <input type="file" id="file" accept="audio/*">
     <audio id="audio" controls></audio>
-    <canvas id="canvas" width="800" height="300"></canvas>
+    <div id="canvasContainer">
+        <canvas id="canvas" width="800" height="600"></canvas>
+    </div>
 
     <script>
         const file = document.getElementById("file"); // file uploader
@@ -52,16 +55,23 @@
 
             const barWidth = canvas.width / data.length; // define a bar width
 
+            let angle = 0;
+            let step = (2*Math.PI) / data.length;
             for (let i = 0; i < data.length; i++) { // loop through all frequencies in our data
                 const height = data[i];
 
                 ctx.fillRect(
-                    i * barWidth,
-                    canvas.height - height,
+                    i * barWidth * Math.cos(angle) + 600,
+                    200 + (canvas.height - height - 300) * Math.sin(angle),
                     barWidth - 1,
                     height
                 ); // create one bar!
                 ctx.fillStyle = `hsl(${i / data.length * 360 + 5}, 80%, 60%)`;
+                angle += step;
+
+                if (angle > 360) {
+                    angle = 0
+                }
             }
 
             requestAnimationFrame(draw);
