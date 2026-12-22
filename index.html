@@ -6,10 +6,12 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <input type="file" id="file" accept="audio/*">
-    <audio id="audio" controls></audio>
-    <div id="canvasContainer">
-        <canvas id="canvas" width="1600" height="600"></canvas>
+    <div id="container">
+        <input type="file" id="file" accept="audio/*">
+        <audio id="audio" controls></audio>
+        <div id="canvasContainer">
+            <canvas id="canvas" width="1600" height="600"></canvas>
+        </div>
     </div>
 
     <script>
@@ -73,7 +75,7 @@
                     barWidth - 1,
                     height
                 ); // create one bar!
-                ctx.fillStyle = `hsl(${i / data.length * 360 + 5}, 90%, 70%)`;
+                ctx.fillStyle = `hsl(${i / data.length * height/100 * 360 + 5}, 90%, 70%)`;
                 angle += step;
             }
 
