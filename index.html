@@ -9,7 +9,7 @@
     <input type="file" id="file" accept="audio/*">
     <audio id="audio" controls></audio>
     <div id="canvasContainer">
-        <canvas id="canvas" width="800" height="600"></canvas>
+        <canvas id="canvas" width="1600" height="600"></canvas>
     </div>
 
     <script>
@@ -17,6 +17,8 @@
         const audio = document.getElementById("audio"); // you play audio through this
         const canvas = document.getElementById("canvas"); // the tag we draw our visualizer to
         const ctx = canvas.getContext("2d"); // allows us to draw to the canvas
+
+        canvas.width = screen.width
 
         file.onchange = () => { // makes the function run whenever you upload a file
             if (!file.files.length) return; // only run if a file was selected
@@ -53,25 +55,29 @@
 
             ctx.clearRect(0, 0, canvas.width, canvas.height); // clear any other rectangles
 
-            const barWidth = canvas.width / data.length; // define a bar width
+            const barWidth = (canvas.width + 500) / data.length; // define a bar width
 
             let angle = 0;
-            let step = (2*Math.PI) / data.length;
+            let step = (Math.PI - .5) / data.length;
             for (let i = 0; i < data.length; i++) { // loop through all frequencies in our data
                 const height = data[i];
 
+
                 ctx.fillRect(
-                    i * barWidth * Math.cos(angle) + 600,
+                    i * barWidth * Math.cos(angle) + 1200 - i * 20,
+                    200 - (canvas.height - height - 300) * Math.sin(angle),
+                    barWidth - 1,
+                    height
+                ); // create one bar!
+
+                ctx.fillRect(
+                    i * barWidth * Math.cos(angle) + 1200,
                     200 + (canvas.height - height - 300) * Math.sin(angle),
                     barWidth - 1,
                     height
                 ); // create one bar!
-                ctx.fillStyle = `hsl(${i / data.length * 360 + 5}, 80%, 60%)`;
+                ctx.fillStyle = `hsl(${i / data.length * 360 + 5}, 90%, 70%)`;
                 angle += step;
-
-                if (angle > 360) {
-                    angle = 0
-                }
             }
 
             requestAnimationFrame(draw);
